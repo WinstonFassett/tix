@@ -24,13 +24,16 @@ export const STATUS_LABELS: Record<TicketStatus, string> = {
   'done': 'Done',
   'closed': 'Closed',
 }
+// Colors are theme tokens defined once in src/styles.css (:root and .dark).
+// These maps hold CSS var() references, so anything that accepts a CSS color
+// (style props, inline style strings, SVG style) follows the theme.
 export const STATUS_COLORS: Record<TicketStatus, string> = {
-  'open': '#f97316',
-  'in-progress': '#facc15',
-  'review': '#22d3ee',
-  'on-hold': '#94a3b8',
-  'done': '#8b5cf6',
-  'closed': '#94a3b8',
+  'open': 'var(--status-open)',
+  'in-progress': 'var(--status-in-progress)',
+  'review': 'var(--status-review)',
+  'on-hold': 'var(--status-on-hold)',
+  'done': 'var(--status-done)',
+  'closed': 'var(--status-closed)',
 }
 
 export const PRIORITIES = [0, 1, 2, 3, 4] as const
@@ -46,7 +49,7 @@ export const TYPE_LABELS: Record<string, string> = {
   task: 'Task', bug: 'Bug', feature: 'Feature', epic: 'Epic',
 }
 export const TYPE_COLORS: Record<string, string> = {
-  task: '#94a3b8', bug: '#ef4444', feature: '#3b82f6', epic: '#d946ef',
+  task: 'var(--type-task)', bug: 'var(--type-bug)', feature: 'var(--type-feature)', epic: 'var(--type-epic)',
 }
 
 export type GroupBy = 'status' | 'priority' | 'type' | 'folder' | 'none'
