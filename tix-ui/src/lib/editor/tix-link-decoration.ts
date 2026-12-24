@@ -6,6 +6,7 @@
 import { Plugin, PluginKey } from '@milkdown/prose/state'
 import { Decoration, DecorationSet } from '@milkdown/prose/view'
 import { $prose } from '@milkdown/utils'
+import { STATUS_COLORS, type TicketStatus } from '#/lib/types'
 
 interface TicketInfo {
   id: string
@@ -14,15 +15,6 @@ interface TicketInfo {
 }
 
 const tixLinkKey = new PluginKey('tix-link-decoration')
-
-const STATUS_COLORS: Record<string, string> = {
-  'open':        '#f97316',
-  'in-progress': '#facc15',
-  'review':      '#22d3ee',
-  'on-hold':     '#94a3b8',
-  'done':        '#8b5cf6',
-  'closed':      '#94a3b8',
-}
 
 const ICON_OPEN = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
 const ICON_UNLINK = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18.84 12.25 1.72-1.71a4.05 4.05 0 0 0-5.73-5.73l-1.71 1.72"/><path d="m5.17 11.75-1.71 1.71a4.05 4.05 0 0 0 5.73 5.73l1.71-1.71"/><line x1="2" y1="2" x2="22" y2="22"/></svg>'
@@ -243,8 +235,8 @@ function buildDecorations(
       const ticketId = href.replace('tix:', '')
       const ticket = ticketMap.get(ticketId)
       const statusColor = ticket
-        ? STATUS_COLORS[ticket.status] ?? '#94a3b8'
-        : '#94a3b8'
+        ? STATUS_COLORS[ticket.status as TicketStatus] ?? STATUS_COLORS['closed']
+        : STATUS_COLORS['closed']
 
       const from = pos
       const to = pos + node.nodeSize

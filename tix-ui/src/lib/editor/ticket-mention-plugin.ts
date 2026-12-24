@@ -6,6 +6,7 @@
  */
 import { Plugin, PluginKey } from '@milkdown/prose/state'
 import { $prose } from '@milkdown/utils'
+import { STATUS_COLORS, type TicketStatus } from '#/lib/types'
 
 interface TicketInfo {
   id: string
@@ -17,18 +18,9 @@ interface TicketInfo {
 
 const mentionKey = new PluginKey('ticket-mention')
 
-// Status dot SVG (matches StatusIcon.tsx config)
-const STATUS_CFG: Record<string, { color: string }> = {
-  'open':        { color: '#f97316' },
-  'in-progress': { color: '#facc15' },
-  'review':      { color: '#22d3ee' },
-  'on-hold':     { color: '#94a3b8' },
-  'done':        { color: '#8b5cf6' },
-  'closed':      { color: '#94a3b8' },
-}
-
+// Status dot: color comes from the shared theme tokens (var(--status-*)).
 function statusDot(status: string): string {
-  const c = STATUS_CFG[status]?.color ?? '#94a3b8'
+  const c = STATUS_COLORS[status as TicketStatus] ?? STATUS_COLORS['closed']
   return `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${c};flex-shrink:0;"></span>`
 }
 
