@@ -50,6 +50,20 @@
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
+
+  /* Status and type colors: the single source. Light values are darkened so
+     every icon reaches 3:1 against --background (white). Consumers read these
+     through STATUS_COLORS / TYPE_COLORS in src/lib/types.ts. */
+  --status-open: #737373;
+  --status-in-progress: #b38600;
+  --status-review: #0891b2;
+  --status-on-hold: #7b8aa0;
+  --status-done: #1f883d;
+  --status-closed: #7b8aa0;
+  --type-task: #7b8aa0;
+  --type-bug: #ef4444;
+  --type-feature: #3b82f6;
+  --type-epic: #5e6ad2;
 }
 
 .dark {
@@ -72,6 +86,17 @@
   --border: oklch(0.269 0 0);
   --input: oklch(0.269 0 0);
   --ring: oklch(0.439 0 0);
+
+  --status-open: #a3a3a3;
+  --status-in-progress: #facc15;
+  --status-review: #22d3ee;
+  --status-on-hold: #94a3b8;
+  --status-done: #3fb950;
+  --status-closed: #94a3b8;
+  --type-task: #94a3b8;
+  --type-bug: #ef4444;
+  --type-feature: #3b82f6;
+  --type-epic: #7b86e8;
 }
 
 @layer base {

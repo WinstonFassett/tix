@@ -41,7 +41,7 @@ function KanbanColumn({ status, tickets, onCardClick, selectedId }: KanbanColumn
     <div className="shrink-0 w-72 flex flex-col rounded-md overflow-hidden">
       <div
         className="h-10 flex items-center justify-between px-3 rounded-t-md"
-        style={{ backgroundColor: `${STATUS_COLORS[status]}10` }}
+        style={{ backgroundColor: `color-mix(in srgb, ${STATUS_COLORS[status]} 6%, transparent)` }}
       >
         <div className="flex items-center gap-2">
           <StatusIcon status={status} />

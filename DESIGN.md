@@ -16,16 +16,26 @@ colors:
   signal-red-fg: "oklch(0.637 0.237 25.331)"
   live-amber: "oklch(0.85 0.12 85)"
   live-amber-dark: "oklch(0.35 0.08 85)"
-  status-open: "#f97316"
-  status-in-progress: "#facc15"
-  status-review: "#22d3ee"
-  status-on-hold: "#94a3b8"
-  status-done: "#8b5cf6"
-  status-closed: "#94a3b8"
-  type-task: "#94a3b8"
+  status-open: "#737373"
+  status-open-dark: "#a3a3a3"
+  status-in-progress: "#b38600"
+  status-in-progress-dark: "#facc15"
+  status-review: "#0891b2"
+  status-review-dark: "#22d3ee"
+  status-on-hold: "#7b8aa0"
+  status-on-hold-dark: "#94a3b8"
+  status-done: "#1f883d"
+  status-done-dark: "#3fb950"
+  status-closed: "#7b8aa0"
+  status-closed-dark: "#94a3b8"
+  type-task: "#7b8aa0"
+  type-task-dark: "#94a3b8"
   type-bug: "#ef4444"
+  type-bug-dark: "#ef4444"
   type-feature: "#3b82f6"
-  type-epic: "#d946ef"
+  type-feature-dark: "#3b82f6"
+  type-epic: "#5e6ad2"
+  type-epic-dark: "#7b86e8"
 typography:
   display:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
@@ -148,21 +158,25 @@ Note on light mode: the app ships with both dark and light mode. The tokens belo
 - **Live Amber / Dark** (`oklch(0.35 0.08 85)`): Same flash, dark mode. The only warm tone in the dark palette.
 
 ### Semantic (Status, Type, Priority)
-These are the only fully chromatic colors in the system. They live in `src/lib/types.ts` as hex constants, separate from the CSS custom property system. They carry meaning — not decoration.
+These are the only fully chromatic colors in the system. They carry meaning — not decoration.
 
-**Status colors** (used for status icons and kanban column headers at 10% opacity):
-- **Open** (`#f97316`, orange): Active but unstarted. Warm, attention-seeking.
-- **In Progress** (`#facc15`, yellow): Active work. High visibility.
-- **Review** (`#22d3ee`, cyan): Waiting on review. Cool, transitional.
-- **On Hold** (`#94a3b8`, slate): Paused. Desaturated — not urgent.
-- **Done** (`#8b5cf6`, violet): Completed. Distinct from active statuses.
-- **Closed** (`#94a3b8`, slate): Same as On Hold — both inactive states share a color.
+**Single source:** the CSS custom properties `--status-*` and `--type-*` in `tix-ui/src/styles.css`, defined once under `:root` (light) and `.dark` (dark), like the neutral tokens. `STATUS_COLORS` and `TYPE_COLORS` in `tix-ui/src/lib/types.ts` are `var(--status-…)` / `var(--type-…)` references to them; icons, kanban headers and the editor's ticket chips and mentions all read from those maps. Never write a status or type hex anywhere else. The values below are copied from `styles.css` for reference; if they disagree, `styles.css` wins.
 
-**Type colors** (used for type icons):
-- **Task** (`#94a3b8`, slate): Default. No elevated priority.
-- **Bug** (`#ef4444`, red): Distinct from signal-red — this red is type identification, not destructive action.
-- **Feature** (`#3b82f6`, blue): New capability. Standard blue.
-- **Epic** (`#d946ef`, fuchsia): Highest-level container. The most saturated color in the system.
+Light values are darkened so every icon reaches at least 3:1 (WCAG non-text contrast) on the white light background. Dark values keep the bright shades, which reach 5.2:1 or more on the dark background (#0a0a0a). Each status also has its own icon shape (ring, partial fill, pause, check, dashed ring), so color is never the only cue.
+
+**Status colors** (used for status icons, editor ticket chips, and kanban column headers at 6% tint). Light / dark:
+- **Open** (`#737373` / `#a3a3a3`, neutral grey): Active but unstarted. Neutral, because nothing has happened yet.
+- **In Progress** (`#b38600` / `#facc15`, yellow): Active work. Light value is a gold, since pure yellow cannot reach 3:1 on white.
+- **Review** (`#0891b2` / `#22d3ee`, cyan): Waiting on review. Cool, transitional.
+- **On Hold** (`#7b8aa0` / `#94a3b8`, slate): Paused. Desaturated — not urgent.
+- **Done** (`#1f883d` / `#3fb950`, green): Completed. Green reads as finished.
+- **Closed** (`#7b8aa0` / `#94a3b8`, slate): Same as On Hold — both inactive states share a color.
+
+**Type colors** (used for type icons). Light / dark:
+- **Task** (`#7b8aa0` / `#94a3b8`, slate): Default. No elevated priority.
+- **Bug** (`#ef4444` / `#ef4444`, red): Distinct from signal-red — this red is type identification, not destructive action.
+- **Feature** (`#3b82f6` / `#3b82f6`, blue): New capability. Standard blue.
+- **Epic** (`#5e6ad2` / `#7b86e8`, indigo): Highest-level container. Indigo, so it does not read as a sibling of the green Done.
 
 **Priority:** Uses `currentColor` with opacity modulation. No dedicated color per level — density of fill bars communicates priority. Urgent uses an exclamation icon; no priority uses 50%-opacity dashes.
 
